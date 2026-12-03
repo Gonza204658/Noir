@@ -1,26 +1,518 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --noir-black: #11100f;
+  --noir-chocolate: #30231d;
+  --noir-earth: #594337;
+  --noir-champagne: #c6a77b;
+  --noir-cream: #f2ede5;
+  --noir-muted: #aaa198;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  background: var(--noir-black);
+  color: var(--noir-cream);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.site-header {
+  width: 100%;
+  height: 88px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(198, 167, 123, 0.15);
+  background: var(--noir-black);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-symbol {
+  width: 34px;
+  height: 42px;
+}
+
+.brand-name {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  letter-spacing: 5px;
+  line-height: 1;
+}
+
+.brand-subtitle {
+  display: block;
+  margin-top: 6px;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--noir-champagne);
+  text-align: center;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.main-nav a {
+  color: var(--noir-muted);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--noir-champagne);
+}
+
+.header-contact {
+  border: 1px solid var(--noir-champagne);
+  padding: 12px 20px;
+  color: var(--noir-champagne);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.hero {
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 75px 10%;
+  gap: 60px;
+  background:
+    radial-gradient(ellipse at 80% 50%, #38271e 0%, transparent 55%),
+    var(--noir-black);
+}
+
+.hero-content {
+  max-width: 530px;
+}
+
+.hero-eyebrow {
+  color: var(--noir-champagne);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 28px 0 20px;
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 6vw, 78px);
+  line-height: 1.08;
+  font-weight: 400;
+}
+
+.hero h1 span {
+  color: var(--noir-champagne);
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 400px;
+  color: var(--noir-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 17px 30px;
+  background: var(--noir-champagne);
+  color: var(--noir-black);
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: background 0.2s ease;
+}
+
+.hero-button:hover {
+  background: var(--noir-cream);
+}
+
+.hero-visual {
+  min-height: 480px;
+  position: relative;
+  background:
+    linear-gradient(to top, rgba(17, 16, 15, 0.35), transparent),
+    url("https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1200&q=85")
+    center / cover no-repeat;
+  border: 1px solid rgba(198, 167, 123, 0.2);
+}
+
+.hero-visual::after {
+  content: "NOIR  ·  PARFUMS";
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  color: white;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+@media (max-width: 850px) {
+  .site-header {
+    height: auto;
+    min-height: 78px;
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .main-nav {
+    width: 100%;
+    order: 3;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .main-nav a {
+    font-size: 10px;
+  }
+
+  .header-contact {
+    padding: 10px 13px;
+    font-size: 9px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 7%;
+    gap: 40px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-visual {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 23px;
+  }
+
+  .brand-symbol {
+    width: 28px;
+    height: 36px;
+  }
+
+  .main-nav {
+    gap: 16px;
+  }
+
+  .hero {
+    padding: 55px 6%;
+  }
+
+  .hero h1 {
+    font-size: 49px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-visual {
+    min-height: 340px;
+  }
+}
+
+
+/* MARCAS */
+
+.brands-section {
+  padding: 55px 7%;
+  text-align: center;
+  border-top: 1px solid rgba(198, 167, 123, 0.15);
+  border-bottom: 1px solid rgba(198, 167, 123, 0.15);
+}
+
+.brands-section > p {
+  color: var(--noir-champagne);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+.brands-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.brands-list span {
+  color: #c8c0b7;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+/* CATÁLOGO */
+
+.catalog-section {
+  padding: 100px 7%;
+  background: #151311;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-eyebrow {
+  color: var(--noir-champagne);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 5vw, 52px);
+  font-weight: 400;
+  margin: 18px 0;
+}
+
+.section-heading h2 span {
+  color: var(--noir-champagne);
+  font-style: italic;
+}
+
+.section-heading p {
+  color: var(--noir-muted);
+  font-size: 14px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 20px;
+  max-width: 1450px;
+  margin: auto;
+}
+
+.product-card {
+  min-width: 0;
+  background: #1c1916;
+  border: 1px solid rgba(198, 167, 123, 0.12);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(198, 167, 123, 0.55);
+}
+
+.product-image {
+  height: 290px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #594337 0%, #30231d 45%, #201a16 100%);
+}
+
+.product-category,
+.product-featured {
+  position: absolute;
+  top: 15px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--noir-cream);
+  background: rgba(17, 16, 15, 0.65);
+  padding: 8px 10px;
+}
+
+.product-category {
+  left: 12px;
+}
+
+.product-featured {
+  right: 12px;
+  color: var(--noir-champagne);
+}
+
+.bottle-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.4));
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .bottle-placeholder {
+  transform: scale(1.06);
+}
+
+.bottle-cap {
+  width: 30px;
+  height: 22px;
+  background: linear-gradient(90deg, #8d7653, #d7c29b, #8d7653);
+  border-radius: 3px 3px 0 0;
+}
+
+.bottle-body {
+  width: 115px;
+  height: 165px;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 12px 12px 20px 20px;
+  background: linear-gradient(110deg, #171310, #594337, #211915);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 10px;
+}
+
+.bottle-body span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--noir-champagne);
+}
+
+.bottle-body strong {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--noir-cream);
+}
+
+.product-info {
+  padding: 22px 17px;
+}
+
+.product-brand {
+  color: var(--noir-champagne);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.product-info h3 {
+  margin: 10px 0 5px;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.product-size {
+  margin: 0;
+  color: var(--noir-muted);
+  font-size: 12px;
+}
+
+.product-price {
+  margin: 20px 0;
+  color: var(--noir-cream);
+  font-size: 15px;
+}
+
+.product-button {
+  display: block;
+  text-align: center;
+  padding: 13px 8px;
+  border: 1px solid var(--noir-champagne);
+  color: var(--noir-champagne);
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  transition: all 0.2s ease;
+}
+
+.product-button:hover {
+  background: var(--noir-champagne);
+  color: var(--noir-black);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .catalog-section {
+    padding: 75px 5%;
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  .product-image {
+    height: 220px;
+  }
+
+  .bottle-body {
+    width: 90px;
+    height: 135px;
+  }
+
+  .product-info {
+    padding: 17px 12px;
+  }
+
+  .product-info h3 {
+    font-size: 18px;
+  }
+
+  .product-button {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .brands-list {
+    gap: 20px;
+  }
+
+  .brands-list span {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .product-image {
+    height: 185px;
+  }
+
+  .product-info h3 {
+    font-size: 16px;
+  }
 }
