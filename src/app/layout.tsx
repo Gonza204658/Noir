@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { preload } from "react-dom";
+import { CartProvider } from "@/context/CartContext";
 import "./globals.css";
 
 const HERO_IMAGE =
@@ -19,7 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NOIR PARFUMS",
+  title: "NOIR",
   description:
     "Descubre fragancias únicas en NOIR PARFUMS. Tu esencia deja huella.",
 };
@@ -40,7 +41,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {children}
+        <CartProvider>
+          {children}
+        </CartProvider>
       </body>
     </html>
   );

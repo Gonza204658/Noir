@@ -1,17 +1,22 @@
+"use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { Perfume } from "@/data/perfumes";
+import { useCart } from "@/context/CartContext";
 
 interface ProductCardProps {
   perfume: Perfume;
 }
 
-const WHATSAPP_NUMBER = "573117065527"; // Número de WhatsApp en formato internacional sin signos ni espacios   
-
 export default function ProductCard({ perfume }: ProductCardProps) {
-  const message = encodeURIComponent(
-    `Hola, estoy interesado(a) en ${perfume.name} de ${perfume.brand}, presentación de ${perfume.size}, por $${perfume.price.toLocaleString("es-CO")} COP. ¿Está disponible?`
-  );
+  const [quantity, setQuantity] = useState(1);
+  const { addToCart} = useCart();
+
+  const handleAddToCart = () => {
+    addToCart(perfume, quantity);
+    setQuantity(1);
+  };
 
   return (
     <article className="product-card">
@@ -20,8 +25,8 @@ export default function ProductCard({ perfume }: ProductCardProps) {
           {perfume.gender === "hombre"
             ? "Hombre"
             : perfume.gender === "mujer"
-            ? "Mujer"
-            : "Unisex"}
+              ? "Mujer"
+              : "Unisex"}
         </span>
 
         <Image
@@ -49,14 +54,38 @@ export default function ProductCard({ perfume }: ProductCardProps) {
           ${perfume.price.toLocaleString("es-CO")} COP
         </p>
 
-        <a
-          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`}
-          target="_blank"
-          rel="noopener noreferrer"
+        <div className="product-quantity">
+          <span>CANTIDAD</span>
+
+          <div className="quantity-selector">
+            <button
+              type="button"
+              onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+              aria-label="Disminuir cantidad"
+            >
+              −
+            </button>
+
+            <span>{quantity}</span>
+
+            <button
+              type="button"
+              onClick={() => setQuantity((current) => current + 1)}
+              aria-label="Aumentar cantidad"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
           className="product-button"
+          onClick={handleAddToCart}
+          disabled={!perfume.available}
         >
-          COMPRAR POR WHATSAPP
-        </a>
+          AGREGAR AL CARRITO
+        </button>
       </div>
     </article>
   );

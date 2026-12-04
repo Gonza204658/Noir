@@ -4,7 +4,7 @@ import Image from "next/image";
 const WHATSAPP_NUMBER = "573117065527";
 
 const whatsappMessage = encodeURIComponent(
-  "Hola, quiero conocer las fragancias disponibles de NOIR PARFUMS."
+  "Hola, quiero asesoría en escoger mi fragancia."
 );
 
 export default function Footer() {
