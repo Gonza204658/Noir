@@ -780,3 +780,215 @@ html {
     line-height: 1.6;
   }
 }
+
+
+
+/* ================================
+   BUSCADOR DEL CATÁLOGO NOIR
+================================ */
+
+.catalog-tools {
+  width: 100%;
+  max-width: 720px;
+  margin: 35px auto 30px;
+}
+
+.catalog-search {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 55px;
+  padding: 0 20px;
+  border: 1px solid rgba(194, 157, 105, 0.35);
+  border-radius: 5px;
+  background: #171411;
+  transition: border-color 0.3s ease;
+}
+
+.catalog-search:focus-within {
+  border-color: #c6a16a;
+}
+
+.search-icon {
+  color: #c6a16a;
+  font-size: 27px;
+}
+
+.catalog-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f3eee6;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.catalog-search input::placeholder {
+  color: #8d8378;
+}
+
+.catalog-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-clear {
+  border: none;
+  background: transparent;
+  color: #c6a16a;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.catalog-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.catalog-filter {
+  padding: 9px 22px;
+  border: 1px solid rgba(194, 157, 105, 0.35);
+  border-radius: 3px;
+  background: transparent;
+  color: #c4b9aa;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.catalog-filter:hover,
+.catalog-filter.active {
+  border-color: #c6a16a;
+  background: #c6a16a;
+  color: #171411;
+}
+
+.catalog-results {
+  margin: 0 0 22px;
+  color: #a99b89;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ================================
+   SIN RESULTADOS
+================================ */
+
+.catalog-empty {
+  max-width: 650px;
+  margin: 40px auto 20px;
+  padding: 55px 30px;
+  border: 1px solid rgba(194, 157, 105, 0.3);
+  background: linear-gradient(145deg, #1b1713, #100e0c);
+  text-align: center;
+}
+
+.empty-icon {
+  display: block;
+  margin-bottom: 20px;
+  color: #c6a16a;
+  font-size: 38px;
+}
+
+.catalog-empty .section-eyebrow {
+  color: #c6a16a;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.catalog-empty h3 {
+  margin: 15px 0;
+  color: #f3eee6;
+  font-family: inherit;
+  font-size: clamp(23px, 4vw, 32px);
+  font-weight: 400;
+}
+
+.catalog-empty h3 span {
+  color: #c6a16a;
+  font-style: italic;
+}
+
+.catalog-empty p {
+  max-width: 470px;
+  margin: 0 auto 28px;
+  color: #b9afa2;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.empty-whatsapp-button {
+  display: inline-block;
+  padding: 15px 25px;
+  background: #c6a16a;
+  color: #171411;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.empty-whatsapp-button:hover {
+  background: #e0bd88;
+}
+
+.empty-back-button {
+  display: block;
+  margin: 20px auto 0;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  color: #b9afa2;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.empty-back-button:hover {
+  color: #c6a16a;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+  .catalog-tools {
+    margin: 25px auto;
+  }
+
+  .catalog-search {
+    min-height: 50px;
+    padding: 0 14px;
+  }
+
+  .catalog-search input {
+    font-size: 12px;
+  }
+
+  .catalog-filters {
+    gap: 8px;
+  }
+
+  .catalog-filter {
+    padding: 9px 15px;
+    font-size: 10px;
+  }
+
+  .catalog-empty {
+    padding: 40px 20px;
+  }
+
+  .catalog-empty p {
+    font-size: 13px;
+  }
+}

@@ -1,3 +1,5 @@
+
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { preload } from "react-dom";
@@ -17,20 +19,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NOIR PARFUMS | Tu esencia deja huella",
+  title: "NOIR PARFUMS",
   description:
     "Descubre fragancias únicas en NOIR PARFUMS. Tu esencia deja huella.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  preload(HERO_IMAGE, { as: "image", fetchPriority: "high" });
+export default function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  preload(HERO_IMAGE, {
+    as: "image",
+    fetchPriority: "high",
+  });
 
   return (
     <html
-      lang="en"
+      lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+      </body>
     </html>
   );
 }
