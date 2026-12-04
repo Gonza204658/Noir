@@ -1,3 +1,4 @@
+
 import { perfumes } from "@/data/perfumes";
 import ProductCard from "./ProductCard";
 
@@ -9,7 +10,9 @@ export default function Catalog() {
   return (
     <section className="catalog-section" id="catalogo">
       <div className="section-heading">
-        <span className="section-eyebrow">NUESTRA COLECCIÓN</span>
+        <span className="section-eyebrow">
+          NUESTRA COLECCIÓN
+        </span>
 
         <h2>
           Encuentra tu <span>fragancia</span>
@@ -22,7 +25,10 @@ export default function Catalog() {
 
       <div className="catalog-grid">
         {availablePerfumes.map((perfume) => (
-          <ProductCard key={perfume.id} perfume={perfume} />
+          <ProductCard
+            key={perfume.id}
+            perfume={perfume}
+          />
         ))}
       </div>
     </section>

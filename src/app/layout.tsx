@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { preload } from "react-dom";
 import "./globals.css";
+
+const HERO_IMAGE =
+  "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1200&q=85";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,13 +16,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "NOIR PARFUMS | Tu esencia deja huella",
   description:
     "Descubre fragancias únicas en NOIR PARFUMS. Tu esencia deja huella.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  preload(HERO_IMAGE, { as: "image", fetchPriority: "high" });
+
   return (
     <html
       lang="en"

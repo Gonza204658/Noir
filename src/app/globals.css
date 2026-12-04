@@ -36,6 +36,9 @@ button {
 
 .site-header {
   width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   height: 88px;
   padding: 0 7%;
   display: flex;
@@ -52,8 +55,10 @@ button {
 }
 
 .brand-symbol {
-  width: 34px;
-  height: 42px;
+  width: 40px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .brand-name {
@@ -341,8 +346,7 @@ button {
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at center, #594337 0%, #30231d 45%, #201a16 100%);
+  background: #fff;
 }
 
 .product-category,
@@ -514,5 +518,265 @@ button {
 
   .product-info h3 {
     font-size: 16px;
+  }
+}
+
+.product-image {
+  position: relative;
+  overflow: hidden;
+  min-height: 230px;
+}
+
+.product-photo {
+  object-fit: contain;
+  padding: 18px;
+  z-index: 1;
+}
+
+.product-category,
+.product-featured {
+  position: absolute;
+  z-index: 2;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+
+/* =========================================
+   NOIR PARFUMS - FOOTER EDITORIAL
+========================================= */
+
+.site-footer {
+  width: 100%;
+  margin-top: 60px;
+  background: #100e0c;
+  color: #eee5d8;
+  border-top: 1px solid rgba(198, 167, 123, 0.2);
+}
+
+/* BENEFICIOS SUPERIORES */
+
+.footer-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  padding: 27px 7%;
+  background: #191510;
+  border-bottom: 1px solid rgba(198, 167, 123, 0.18);
+}
+
+.footer-benefit {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-icon {
+  color: #c6a77b;
+  font-size: 27px;
+  flex-shrink: 0;
+}
+
+.footer-benefit h3 {
+  color: #e8d6b9;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin: 0 0 7px;
+}
+
+.footer-benefit p {
+  color: #a99d8e;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* CUERPO DEL FOOTER */
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.1fr 1.2fr;
+  gap: 45px;
+  padding: 55px 7% 60px;
+  background: #100e0c;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-column h3 {
+  color: #e8d6b9;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.3px;
+  margin: 0 0 25px;
+}
+
+.footer-column > a:not(.footer-whatsapp) {
+  color: #a99d8e;
+  text-decoration: none;
+  font-size: 12px;
+  margin-bottom: 17px;
+  transition: color 0.3s ease;
+}
+
+.footer-column > a:not(.footer-whatsapp):hover {
+  color: #c6a77b;
+}
+
+.footer-column > p {
+  color: #a99d8e;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 0 13px;
+}
+
+/* MARCA */
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.footer-brand h2 {
+  color: #f0e5d5;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  margin: 0 0 5px;
+}
+
+.footer-brand span {
+  color: #c6a77b;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.footer-description {
+  margin-bottom: 24px !important;
+}
+
+.footer-brand-column h3 {
+  margin-bottom: 15px;
+}
+
+.footer-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c6a77b;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.footer-contact-link span {
+  font-size: 20px;
+}
+
+/* WHATSAPP */
+
+.footer-newsletter p {
+  margin-bottom: 20px;
+}
+
+.footer-whatsapp {
+  display: inline-block;
+  padding: 13px 17px;
+  border: 1px solid #c6a77b;
+  color: #e8d6b9;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-whatsapp:hover {
+  background: #c6a77b;
+  color: #100e0c;
+}
+
+.footer-phone {
+  margin-top: 13px;
+  color: #8e8274;
+  font-size: 11px;
+}
+
+/* COPYRIGHT */
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 19px 7%;
+  background: #0b0a08;
+  border-top: 1px solid rgba(198, 167, 123, 0.15);
+}
+
+.footer-bottom p,
+.footer-bottom span {
+  color: #81776b;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  margin: 0;
+}
+
+/* TABLETS */
+
+@media (max-width: 1000px) {
+  .footer-benefits {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    padding: 45px 6%;
+  }
+}
+
+/* MÓVILES */
+
+@media (max-width: 600px) {
+  .footer-benefits {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 28px 8%;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 38px 8%;
+  }
+
+  .footer-column {
+    width: 100%;
+  }
+
+  .footer-column h3 {
+    margin-bottom: 17px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 15px;
+    gap: 10px;
+  }
+
+  .footer-bottom p,
+  .footer-bottom span {
+    line-height: 1.6;
   }
 }

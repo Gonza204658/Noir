@@ -1,30 +1,32 @@
 
+import Image from "next/image";
 import Brands from "@/components/Brands";
 import Catalog from "@/components/Catalog";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main>
+    <main id="inicio">
       {/* ENCABEZADO */}
       <header className="site-header">
-        <a href="#" className="brand" aria-label="NOIR Parfums">
-          <svg
+        <a
+          href="#inicio"
+          className="brand"
+          aria-label="Volver al inicio - NOIR Parfums"
+        >
+          <Image
+            src="/imagenes/logo/logo_noir.webp"
+            alt="Logo NOIR PARFUMS"
+            width={40}
+            height={50}
             className="brand-symbol"
-            viewBox="0 0 40 50"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M20 3 C38 19 29 35 20 46 C11 35 2 19 20 3Z"
-              stroke="#C6A77B"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M20 13 C29 24 25 34 20 40 C15 34 11 24 20 13Z"
-              stroke="#C6A77B"
-              strokeWidth="1.2"
-            />
-          </svg>
+            priority
+            style={{
+              width: "40px",
+              height: "auto",
+              objectFit: "contain",
+            }}
+          />
 
           <div>
             <div className="brand-name">NOIR</div>
@@ -32,8 +34,8 @@ export default function Home() {
           </div>
         </a>
 
+        {/* NAVEGACIÓN */}
         <nav className="main-nav">
-          <a href="#">INICIO</a>
           <a href="#catalogo">CATÁLOGO</a>
           <a href="#marcas">MARCAS</a>
           <a href="#contacto">CONTACTO</a>
@@ -48,7 +50,7 @@ export default function Home() {
       <section className="hero">
         <div className="hero-content">
           <span className="hero-eyebrow">
-            EL ARTE DE LA PERFUMERÍA
+            EL ARTE DE LA ESENCIA
           </span>
 
           <h1>
@@ -59,7 +61,6 @@ export default function Home() {
 
           <p className="hero-description">
             Descubre fragancias que expresan tu personalidad.
-            Aromas únicos, elegancia y distinción en cada detalle.
           </p>
 
           <a href="#catalogo" className="hero-button">
@@ -74,11 +75,14 @@ export default function Home() {
         />
       </section>
 
-      {/* MARCAS */}
+      {/* SECCIÓN DE MARCAS */}
       <Brands />
 
-      {/* CATÁLOGO */}
+      {/* CATÁLOGO DE FRAGANCIAS */}
       <Catalog />
+
+      {/* INFORMACIÓN Y PIE DE PÁGINA */}
+      <Footer />
     </main>
   );
 }
