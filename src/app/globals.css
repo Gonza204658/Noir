@@ -1840,3 +1840,237 @@ body {
   line-height: 1;
   border: 1px solid var(--noir-black);
 }
+
+/* =================================
+   CORRECCIÓN DE DISTRIBUCIÓN
+   PRODUCTOS DEL CARRITO
+================================= */
+
+.cart-item {
+  display: grid !important;
+  grid-template-columns: 90px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 16px;
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px 0;
+}
+
+.cart-item-image {
+  grid-column: 1;
+  grid-row: 1;
+  width: 90px;
+  height: 110px;
+  min-width: 0;
+}
+
+.cart-item-info {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.cart-item-info h3 {
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.cart-item-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* FEROMONAS DEBAJO DEL PRODUCTO */
+
+.cart-pheromones {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 15px;
+  background: rgba(198, 167, 123, 0.06);
+  border: 1px solid rgba(198, 167, 123, 0.25);
+  border-radius: 2px;
+}
+
+.cart-pheromones label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--noir-cream);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cart-pheromones input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--noir-champagne);
+}
+
+.cart-pheromones p {
+  margin: 8px 0 0 26px;
+  color: var(--noir-muted);
+  font-size: 11px;
+}
+
+.pheromones-selected {
+  display: block;
+  margin: 9px 0 0 26px;
+  color: var(--noir-champagne);
+  font-size: 11px;
+}
+
+/* AJUSTE PARA CELULARES */
+
+@media (max-width: 480px) {
+  .cart-item {
+    grid-template-columns: 82px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 13px;
+  }
+
+  .cart-item-image {
+    width: 82px;
+    height: 105px;
+  }
+
+  .cart-pheromones {
+    padding: 12px;
+  }
+}
+
+/* =================================
+   ENCABEZADO MÓVIL NOIR
+================================= */
+
+@media (max-width: 700px) {
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-left: 7%;
+    padding-right: 6%;
+  }
+
+  .brand {
+    flex-shrink: 0;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    margin-right: 4px;
+  }
+
+  .header-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .header-cart .cart-icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .mobile-menu-toggle {
+    flex-shrink: 0;
+    margin: 0;
+  }
+}
+
+
+@media (max-width: 760px) {
+  .product-quantity {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .product-quantity > span {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .quantity-selector {
+    width: 82px !important;
+    min-width: 82px !important;
+    height: 34px;
+    flex: 0 0 82px;
+    padding: 0 4px;
+    gap: 2px;
+  }
+
+  .quantity-selector button {
+    width: 22px;
+    height: 28px;
+    padding: 0;
+    font-size: 14px;
+  }
+
+  .quantity-selector span {
+    font-size: 12px;
+  }
+}
+
+
+
+/* CORREGIR SUPERPOSICIÓN DEL CARRITO */
+@media (max-width: 700px) {
+  .site-header {
+    z-index: 1000;
+  }
+
+  .cart-overlay {
+    z-index: 1998 !important;
+  }
+
+  .cart-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 1999 !important;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .cart-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-close {
+    position: relative;
+    z-index: 3;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 1px solid var(--noir-champagne);
+    border-radius: 50%;
+    color: var(--noir-champagne);
+    background: transparent;
+    font-size: 26px;
+  }
+}

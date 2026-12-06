@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -10,9 +11,12 @@ import {
 } from "react";
 import { Perfume } from "@/data/perfumes";
 
+const PHEROMONES_PRICE = 2000;
+
 interface CartItem {
   perfume: Perfume;
   quantity: number;
+  withFeromones: boolean;
 }
 
 interface CartContextType {
@@ -22,6 +26,7 @@ interface CartContextType {
   isOpen: boolean;
   addToCart: (perfume: Perfume, quantity: number) => void;
   updateQuantity: (id: string, quantity: number) => void;
+  toggleFeromones: (id: string, selected: boolean) => void;
   removeFromCart: (id: string) => void;
   setIsOpen: (open: boolean) => void;
 }
@@ -38,8 +43,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const savedCart = localStorage.getItem("noir-cart");
 
       if (savedCart) {
-        const parsedCart: CartItem[] = JSON.parse(savedCart);
-        setItems(parsedCart);
+        const parsedCart = JSON.parse(savedCart);
+
+        setItems(
+          parsedCart.map((item: CartItem) => ({
+            ...item,
+            withFeromones: item.withFeromones ?? false,
+          }))
+        );
       }
     } catch {
       localStorage.removeItem("noir-cart");
@@ -70,7 +81,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         );
       }
 
-      return [...currentItems, { perfume, quantity }];
+      return [
+        ...currentItems,
+        { perfume, quantity, withFeromones: false },
+      ];
     });
   };
 
@@ -83,6 +97,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems((currentItems) =>
       currentItems.map((item) =>
         item.perfume.id === id ? { ...item, quantity } : item
+      )
+    );
+  };
+
+  const toggleFeromones = (id: string, selected: boolean) => {
+    setItems((currentItems) =>
+      currentItems.map((item) =>
+        item.perfume.id === id
+          ? { ...item, withFeromones: selected }
+          : item
       )
     );
   };
@@ -100,10 +124,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const totalPrice = useMemo(
     () =>
-      items.reduce(
-        (total, item) => total + item.perfume.price * item.quantity,
-        0
-      ),
+      items.reduce((total, item) => {
+        const perfumeTotal = item.perfume.price * item.quantity;
+        const feromonesTotal = item.withFeromones
+          ? PHEROMONES_PRICE * item.quantity
+          : 0;
+
+        return total + perfumeTotal + feromonesTotal;
+      }, 0),
     [items]
   );
 
@@ -116,6 +144,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         isOpen,
         addToCart,
         updateQuantity,
+        toggleFeromones,
         removeFromCart,
         setIsOpen,
       }}

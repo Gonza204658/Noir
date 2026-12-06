@@ -1,9 +1,11 @@
+
 "use client";
 
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 
 const WHATSAPP_NUMBER = "573117065527";
+const PHEROMONES_PRICE = 2000;
 
 export default function CartDrawer() {
   const {
@@ -13,24 +15,33 @@ export default function CartDrawer() {
     isOpen,
     setIsOpen,
     updateQuantity,
+    toggleFeromones,
     removeFromCart,
   } = useCart();
 
   const formatPrice = (price: number) =>
     `$${price.toLocaleString("es-CO")} COP`;
 
-  const checkoutMessage = [
-    "Hola, NOIR PARFUMS. Quiero realizar el siguiente pedido:",
+
+const checkoutMessage = [
+  "Hola, NOIR PARFUMS. Quiero realizar el siguiente pedido:",
+  "",
+  ...items.flatMap(({ perfume, quantity, withFeromones }) => [
+    `*${perfume.name} - ${perfume.brand}*`,
+    `Presentación: ${perfume.size}`,
+    `*Cantidad: ${quantity}*`,
+    `*Precio: ${formatPrice(perfume.price * quantity)}*`,
+    `Feromonas: ${withFeromones ? "*SÍ*" : "No"}`,
+    ...(withFeromones
+      ? [`Adicional feromonas: ${formatPrice(2000 * quantity)}`]
+      : []),
     "",
-    ...items.map(
-      ({ perfume, quantity }) =>
-        `• ${perfume.name} (${perfume.brand}) - ${perfume.size} x ${quantity}: ${formatPrice(perfume.price * quantity)}`
-    ),
-    "",
-    `Total: ${formatPrice(totalPrice)}`,
-    "",
-    "Quedo atento/a para confirmar mi pedido.",
-  ].join("\n");
+  ]),
+  `*TOTAL DEL PEDIDO: ${formatPrice(totalPrice)}*`,
+  "",
+  "Quedo atento/a para confirmar mi pedido.",
+].join("\n");
+
 
   const checkoutUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(checkoutMessage)}`;
 
@@ -51,7 +62,9 @@ export default function CartDrawer() {
           <div>
             <span className="cart-eyebrow">NOIR PARFUMS</span>
             <h2>Tu carrito</h2>
-            <p>{totalItems} unidades seleccionadas</p>
+            <p>
+              {totalItems} {totalItems === 1 ? "unidad seleccionada" : "unidades seleccionadas"}
+            </p>
           </div>
 
           <button
@@ -79,7 +92,7 @@ export default function CartDrawer() {
               </button>
             </div>
           ) : (
-            items.map(({ perfume, quantity }) => (
+            items.map(({ perfume, quantity, withFeromones }) => (
               <article className="cart-item" key={perfume.id}>
                 <div className="cart-item-image">
                   <Image
@@ -94,7 +107,10 @@ export default function CartDrawer() {
                   <span>{perfume.brand}</span>
                   <h3>{perfume.name}</h3>
                   <p>{perfume.size}</p>
-                  <strong>{formatPrice(perfume.price * quantity)}</strong>
+
+                  <strong>
+                    {formatPrice(perfume.price * quantity)}
+                  </strong>
 
                   <div className="cart-item-actions">
                     <div className="cart-quantity">
@@ -129,6 +145,37 @@ export default function CartDrawer() {
                       Eliminar
                     </button>
                   </div>
+                </div>
+
+                {/* ADICIONAL DE FEROMONAS */}
+                <div className="cart-pheromones">
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={withFeromones}
+                      onChange={(event) =>
+                        toggleFeromones(
+                          perfume.id,
+                          event.target.checked
+                        )
+                      }
+                    />
+
+                    <span>
+                      ¿Deseas este perfume con feromonas?
+                    </span>
+                  </label>
+
+                  <p>
+                    Adicional: {formatPrice(PHEROMONES_PRICE)} por unidad
+                  </p>
+
+                  {withFeromones && (
+                    <strong className="pheromones-selected">
+                      Feromonas agregadas:{" "}
+                      {formatPrice(PHEROMONES_PRICE * quantity)}
+                    </strong>
+                  )}
                 </div>
               </article>
             ))
