@@ -35,7 +35,11 @@ export default function ProductCard({ perfume }: ProductCardProps) {
           fill
           sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw"
           className="product-photo"
-          loading={perfume.id === "liquid-brun" ? "eager" : "lazy"}
+          loading={
+            perfume.id === "liquid-brun" || perfume.id === "yum-boujee"
+              ? "eager"
+              : "lazy"
+          }
         />
 
         {perfume.featured && (

@@ -131,7 +131,7 @@ export default function Catalog() {
           <div className="catalog-grid">
             {availablePerfumes.map((perfume) => (
               <ProductCard
-                key={perfume.id}
+                key={`${perfume.id}-${perfumes.indexOf(perfume)}`}
                 perfume={perfume}
               />
             ))}
