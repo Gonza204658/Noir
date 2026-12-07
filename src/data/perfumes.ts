@@ -385,5 +385,60 @@ export const perfumes: Perfume[] = [
     image: "/imagenes/perfumes/arabians_tonka.webp",
     available: true,
     featured: false
+  },
+  {
+    id: "le-beau-paradise-garden",
+    name: "Le Beau Paradise Garden",
+    brand: "Jean Paul Gaultier",
+    gender: "hombre",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/le_beau_paradise_garden.webp",
+    available: true,
+    featured: false
+  },
+  {
+    id: "baccarat-rouge-540",
+    name: "Baccarat Rouge 540",
+    brand: "Maison Francis Kurkdjian",
+    gender: "unisex",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/baccarat_rouge_540.webp",
+    available: true,
+    featured: false
+  },
+  {
+    id: "versace-eros",
+    name: "Eros",
+    brand: "Versace",
+    gender: "hombre",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/versace_eros.webp",
+    available: true,
+    featured: false
+  },
+  {
+    id: "thank-u-next",
+    name: "Thank U, Next",
+    brand: "Ariana Grande",
+    gender: "mujer",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/thank_u_next.webp",
+    available: true,
+    featured: false
+  },
+  {
+    id: "ombre-nomade",
+    name: "Ombre Nomade",
+    brand: "Louis Vuitton",
+    gender: "unisex",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/ombre_nomade.webp",
+    available: true,
+    featured: false
   }
 ];
