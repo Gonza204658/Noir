@@ -425,7 +425,7 @@ export const perfumes: Perfume[] = [
     brand: "Ariana Grande",
     gender: "mujer",
     size: "30 ml",
-    price: 15000,
+    price: 16000,
     image: "/imagenes/perfumes/thank_u_next.webp",
     available: true,
     featured: false
