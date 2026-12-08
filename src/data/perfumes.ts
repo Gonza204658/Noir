@@ -436,7 +436,7 @@ export const perfumes: Perfume[] = [
     brand: "Louis Vuitton",
     gender: "unisex",
     size: "30 ml",
-    price: 15000,
+    price: 17000,
     image: "/imagenes/perfumes/ombre_nomade.webp",
     available: true,
     featured: false
