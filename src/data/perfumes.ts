@@ -470,7 +470,7 @@ export const perfumes: Perfume[] = [
     gender: "hombre",
     size: "30 ml",
     price: 15000,
-    image: "/imagenes/perfumes/asad-Bourbon.webp",
+    image: "/imagenes/perfumes/Asad-Bourbon.webp",
     available: true,
     featured: false
   },
