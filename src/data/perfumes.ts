@@ -440,5 +440,49 @@ export const perfumes: Perfume[] = [
     image: "/imagenes/perfumes/ombre_nomade.webp",
     available: true,
     featured: false
+  },
+  {
+    id: "al-qiam-silver",
+    name: "Al Qiam Silver",
+    brand: "Lattafa Pride",
+    gender: "hombre",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/al_qiam_silver.webp",
+    available: true,
+    featured: false
+  },
+  {
+    id: "qaed-al-fursan",
+    name: "Qaed Al Fursan",
+    brand: "Lattafa",
+    gender: "unisex",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/qaed_al_fursan.webp",
+    available: true,
+    featured: false
+  },
+  {
+    id: "asad-bourbon",
+    name: "Asad Bourbon",
+    brand: "Lattafa",
+    gender: "hombre",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/asad_bourbon.webp",
+    available: true,
+    featured: false
+  },
+  {
+    id: "hawas-elixir",
+    name: "Hawas Elixir",
+    brand: "Rasasi",
+    gender: "hombre",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/hawas_elixir.webp",
+    available: true,
+    featured: false
   }
 ];
