@@ -1,28 +1,22 @@
 
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { preload } from "react-dom";
-import { CartProvider } from "@/context/CartContext";
-import "./globals.css";
+import { Geist } from "next/font/google";
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1200&q=85";
+import { CartProvider } from "@/context/CartContext";
+import { FavoritesProvider } from "@/context/FavoritesContext";
+
+import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "NOIR",
+  title: "NOIR PARFUMS | Tu esencia deja huella",
   description:
-    "Descubre fragancias únicas en NOIR PARFUMS. Tu esencia deja huella.",
+    "Descubre nuestra colección de fragancias preparadas de 30 ml. Encuentra tu esencia favorita en NOIR PARFUMS.",
 };
 
 export default function RootLayout({
@@ -30,19 +24,16 @@ export default function RootLayout({
 }: {
   children: ReactNode;
 }) {
-  preload(HERO_IMAGE, {
-    as: "image",
-    fetchPriority: "high",
-  });
-
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <CartProvider>
-          {children}
+          <FavoritesProvider>
+            {children}
+          </FavoritesProvider>
         </CartProvider>
       </body>
     </html>

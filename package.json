@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "images:backgrounds": "node scripts/process-perfume-backgrounds.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -20,6 +21,8 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "onnxruntime-node": "^1.30.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

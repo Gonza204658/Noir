@@ -1,70 +1,121 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Perfume } from "@/data/perfumes";
+import type { Perfume } from "@/data/perfumes";
 import { useCart } from "@/context/CartContext";
+import FavoriteButton from "./FavoriteButton";
 
 interface ProductCardProps {
   perfume: Perfume;
 }
 
-export default function ProductCard({ perfume }: ProductCardProps) {
+export default function ProductCard({
+  perfume,
+}: ProductCardProps) {
   const [quantity, setQuantity] = useState(1);
-  const { addToCart} = useCart();
+  const [isImageVisible, setIsImageVisible] = useState(false);
+  const imageContainerRef = useRef<HTMLDivElement>(null);
+  const { addToCart } = useCart();
+
+  useEffect(() => {
+    const imageContainer = imageContainerRef.current;
+    if (!imageContainer) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      const bounds = imageContainer.getBoundingClientRect();
+      if (
+        bounds.top < window.innerHeight &&
+        bounds.bottom > 0 &&
+        bounds.left < window.innerWidth &&
+        bounds.right > 0
+      ) {
+        setIsImageVisible(true);
+      }
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsImageVisible(true);
+        observer.disconnect();
+      }
+    });
+
+    observer.observe(imageContainer);
+    return () => observer.disconnect();
+  }, []);
 
   const handleAddToCart = () => {
     addToCart(perfume, quantity);
     setQuantity(1);
   };
 
+  const gender =
+    perfume.gender === "hombre"
+      ? "Hombre"
+      : perfume.gender === "mujer"
+        ? "Mujer"
+        : "Unisex";
+
   return (
-    <article className="product-card">
-      <div className="product-image">
-        <span className="product-category">
-          {perfume.gender === "hombre"
-            ? "Hombre"
-            : perfume.gender === "mujer"
-              ? "Mujer"
-              : "Unisex"}
-        </span>
+    <article className="noir-product-card">
+
+      {/* IMAGEN DEL PERFUME */}
+      <div className="noir-product-image" ref={imageContainerRef}>
 
         <Image
           src={perfume.image}
           alt={`${perfume.name} - ${perfume.brand}`}
           fill
-          sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw"
-          className="product-photo"
-          loading={
-            perfume.id === "liquid-brun" || perfume.id === "yum-boujee"
-              ? "eager"
-              : "lazy"
-          }
+          sizes="(max-width: 700px) calc(46vw - 6px), (max-width: 1100px) calc(30.67vw - 14px), (max-width: 1440px) calc(22.5vw - 18px), 306px"
+          className="noir-product-photo"
+          loading={isImageVisible ? "eager" : "lazy"}
         />
 
+        <FavoriteButton perfumeId={perfume.id} />
+
         {perfume.featured && (
-          <span className="product-featured">DESTACADO</span>
+          <span className="noir-product-featured">
+            Destacado
+          </span>
         )}
+
       </div>
 
-      <div className="product-info">
-        <span className="product-brand">{perfume.brand}</span>
+      {/* INFORMACIÓN DEL PERFUME */}
+      <div className="noir-product-info">
 
-        <h3>{perfume.name}</h3>
+        <span className="noir-product-brand">
+          {perfume.brand}
+        </span>
 
-        <p className="product-size">{perfume.size}</p>
+        <h3 className="noir-product-name">
+          {perfume.name}
+        </h3>
 
-        <p className="product-price">
-          ${perfume.price.toLocaleString("es-CO")} COP
-        </p>
+        <div className="noir-product-meta">
+          <span>{perfume.size}</span>
+          <span>·</span>
+          <span>{gender}</span>
+        </div>
 
-        <div className="product-quantity">
-          <span>CANTIDAD</span>
+        <div className="noir-product-purchase">
 
-          <div className="quantity-selector">
+          <p className="noir-product-price">
+            ${perfume.price.toLocaleString("es-CO")}
+            <small> COP</small>
+          </p>
+
+          <div className="noir-quantity-selector">
             <button
               type="button"
-              onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+              disabled={quantity === 1}
+              onClick={() =>
+                setQuantity((current) =>
+                  Math.max(1, current - 1)
+                )
+              }
               aria-label="Disminuir cantidad"
             >
               −
@@ -74,22 +125,43 @@ export default function ProductCard({ perfume }: ProductCardProps) {
 
             <button
               type="button"
-              onClick={() => setQuantity((current) => current + 1)}
+              onClick={() =>
+                setQuantity((current) => current + 1)
+              }
               aria-label="Aumentar cantidad"
             >
               +
             </button>
           </div>
+
         </div>
 
+        {/* BOTÓN DE COMPRA */}
         <button
           type="button"
-          className="product-button"
+          className="noir-product-button"
           onClick={handleAddToCart}
           disabled={!perfume.available}
         >
-          AGREGAR AL CARRITO
+          <span>
+            {perfume.available
+              ? "Agregar al carrito"
+              : "No disponible"}
+          </span>
+
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            aria-hidden="true"
+          >
+            <path d="M12 5v14M5 12h14" />
+          </svg>
         </button>
+
       </div>
     </article>
   );

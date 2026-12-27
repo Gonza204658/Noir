@@ -68,6 +68,17 @@ export const perfumes: Perfume[] = [
     featured: false
   },
   {
+    id: "odyssey-aqua",
+    name: "Odyssey Aqua",
+    brand: "Armaf",
+    gender: "hombre",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/aqua_odyse.webp",
+    available: true,
+    featured: false
+  },
+  {
     id: "hawas-ice",
     name: "Hawas Ice",
     brand: "Rasasi",
@@ -130,17 +141,6 @@ export const perfumes: Perfume[] = [
     size: "30 ml",
     price: 15000,
     image: "/imagenes/perfumes/supremacy.webp",
-    available: true,
-    featured: false
-  },
-  {
-    id: "al-amir",
-    name: "Al Amir",
-    brand: "Amaleen",
-    gender: "hombre",
-    size: "30 ml",
-    price: 15000,
-    image: "/imagenes/perfumes/amaleen.webp",
     available: true,
     featured: false
   },

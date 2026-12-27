@@ -4,14 +4,14 @@
 import {
   createContext,
   useContext,
-  useEffect,
   useMemo,
   useState,
-  ReactNode,
+  useSyncExternalStore,
+  type ReactNode,
 } from "react";
-import { Perfume } from "@/data/perfumes";
-
-const PHEROMONES_PRICE = 2000;
+import { PHEROMONES_PRICE } from "@/data/business";
+import { perfumes, type Perfume } from "@/data/perfumes";
+import { createLocalStorageStore } from "@/lib/localStorageStore";
 
 interface CartItem {
   perfume: Perfume;
@@ -31,44 +31,80 @@ interface CartContextType {
   setIsOpen: (open: boolean) => void;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function isPerfume(value: unknown): value is Perfume {
+  return (
+    isRecord(value) &&
+    typeof value.id === "string" &&
+    typeof value.name === "string" &&
+    typeof value.brand === "string" &&
+    (value.gender === "hombre" ||
+      value.gender === "mujer" ||
+      value.gender === "unisex") &&
+    typeof value.size === "string" &&
+    typeof value.price === "number" &&
+    typeof value.image === "string" &&
+    typeof value.available === "boolean" &&
+    typeof value.featured === "boolean"
+  );
+}
+
+function parseCart(value: unknown): CartItem[] {
+  if (!Array.isArray(value)) {
+    throw new Error("El carrito guardado no contiene una lista.");
+  }
+
+  return value.map((item: unknown) => {
+    if (!isRecord(item)) {
+      throw new Error("El carrito contiene un producto inválido.");
+    }
+
+    const storedPerfume = item.perfume;
+    if (
+      !isPerfume(storedPerfume) ||
+      typeof item.quantity !== "number" ||
+      !Number.isInteger(item.quantity) ||
+      item.quantity < 1 ||
+      (item.withFeromones !== undefined &&
+        typeof item.withFeromones !== "boolean")
+    ) {
+      throw new Error("El carrito contiene un producto inválido.");
+    }
+
+    return {
+      perfume:
+        perfumes.find((perfume) => perfume.id === storedPerfume.id) ??
+        storedPerfume,
+      quantity: item.quantity,
+      withFeromones: item.withFeromones ?? false,
+    };
+  });
+}
+
+const cartStore = createLocalStorageStore<CartItem[]>(
+  "noir-cart",
+  [],
+  parseCart,
+  { persistParsedSnapshot: true }
+);
+
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const items = useSyncExternalStore(
+    cartStore.subscribe,
+    cartStore.getSnapshot,
+    cartStore.getServerSnapshot
+  );
   const [isOpen, setIsOpen] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    try {
-      const savedCart = localStorage.getItem("noir-cart");
-
-      if (savedCart) {
-        const parsedCart = JSON.parse(savedCart);
-
-        setItems(
-          parsedCart.map((item: CartItem) => ({
-            ...item,
-            withFeromones: item.withFeromones ?? false,
-          }))
-        );
-      }
-    } catch {
-      localStorage.removeItem("noir-cart");
-    }
-
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (hydrated) {
-      localStorage.setItem("noir-cart", JSON.stringify(items));
-    }
-  }, [items, hydrated]);
 
   const addToCart = (perfume: Perfume, quantity: number) => {
     if (!perfume.available || quantity < 1) return;
 
-    setItems((currentItems) => {
+    cartStore.update((currentItems) => {
       const existingItem = currentItems.find(
         (item) => item.perfume.id === perfume.id
       );
@@ -94,7 +130,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    setItems((currentItems) =>
+    cartStore.update((currentItems) =>
       currentItems.map((item) =>
         item.perfume.id === id ? { ...item, quantity } : item
       )
@@ -102,7 +138,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const toggleFeromones = (id: string, selected: boolean) => {
-    setItems((currentItems) =>
+    cartStore.update((currentItems) =>
       currentItems.map((item) =>
         item.perfume.id === id
           ? { ...item, withFeromones: selected }
@@ -112,7 +148,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const removeFromCart = (id: string) => {
-    setItems((currentItems) =>
+    cartStore.update((currentItems) =>
       currentItems.filter((item) => item.perfume.id !== id)
     );
   };

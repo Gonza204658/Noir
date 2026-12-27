@@ -3,22 +3,28 @@
 
 import { useMemo, useState } from "react";
 import { perfumes } from "@/data/perfumes";
+import { WHATSAPP_NUMBER } from "@/data/business";
 import ProductCard from "./ProductCard";
 
 type GenderFilter = "todos" | "hombre" | "mujer" | "unisex";
 
-const WHATSAPP_NUMBER = "573117065527";
+interface CatalogProps {
+  searchTerm: string;
+  onSearchChange: (value: string) => void;
+}
 
-function normalizeText(value: string) {
-  return value
+function normalizeText(value: string = "") {
+  return (value ?? "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
 }
 
-export default function Catalog() {
-  const [searchTerm, setSearchTerm] = useState("");
+export default function Catalog({
+  searchTerm,
+  onSearchChange: setSearchTerm,
+}: CatalogProps) {
   const [genderFilter, setGenderFilter] =
     useState<GenderFilter>("todos");
 
@@ -46,8 +52,11 @@ export default function Catalog() {
     });
   }, [searchTerm, genderFilter]);
 
-  const requestedPerfume = searchTerm.trim() || 
-    (genderFilter === "todos" ? "un perfume" : `perfumes para ${genderFilter}`);
+  const requestedPerfume =
+    searchTerm.trim() ||
+    (genderFilter === "todos"
+      ? "un perfume"
+      : `perfumes para ${genderFilter}`);
 
   const whatsappMessage = encodeURIComponent(
     `Hola, NOIR PARFUMS. Estoy buscando ${requestedPerfume}, pero no lo encuentro disponible en el catálogo. ¿Podrían conseguirlo para mí?`
@@ -55,6 +64,8 @@ export default function Catalog() {
 
   return (
     <section className="catalog-section" id="catalogo">
+
+      {/* ENCABEZADO DEL CATÁLOGO */}
       <div className="section-heading">
         <span className="section-eyebrow">
           NUESTRA COLECCIÓN
@@ -69,13 +80,29 @@ export default function Catalog() {
         </p>
       </div>
 
+      {/* BUSCADOR Y FILTROS */}
       <div className="catalog-tools">
+
         <div className="catalog-search">
-          <span className="search-icon">⌕</span>
+
+          <svg
+            className="search-icon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m16 16 5 5" />
+          </svg>
 
           <input
             type="search"
-            placeholder="Busca tu perfume, marca o referencia..."
+            placeholder="Busca tu perfume o marca..."
             value={searchTerm}
             onChange={(event) =>
               setSearchTerm(event.target.value)
@@ -95,6 +122,7 @@ export default function Catalog() {
           )}
         </div>
 
+        {/* FILTROS POR GÉNERO */}
         <div className="catalog-filters">
           {(
             [
@@ -117,28 +145,48 @@ export default function Catalog() {
             </button>
           ))}
         </div>
+
       </div>
 
+      {/* RESULTADOS DEL CATÁLOGO */}
       {availablePerfumes.length > 0 ? (
         <>
-          <p className="catalog-results">
-            {availablePerfumes.length}{" "}
-            {availablePerfumes.length === 1
-              ? "fragancia encontrada"
-              : "fragancias encontradas"}
-          </p>
+          <div className="catalog-results-bar">
 
+            <p className="catalog-results" aria-live="polite">
+              {availablePerfumes.length}{" "}
+              {availablePerfumes.length === 1
+                ? "fragancia encontrada"
+                : "fragancias encontradas"}
+            </p>
+
+            {(searchTerm || genderFilter !== "todos") && (
+              <button
+                type="button"
+                className="catalog-reset"
+                onClick={() => {
+                  setSearchTerm("");
+                  setGenderFilter("todos");
+                }}
+              >
+                Limpiar filtros
+              </button>
+            )}
+
+          </div>
+
+          {/* TARJETAS DE PERFUMES */}
           <div className="catalog-grid">
             {availablePerfumes.map((perfume) => (
-              <ProductCard
-                key={`${perfume.id}-${perfumes.indexOf(perfume)}`}
-                perfume={perfume}
-              />
+              <ProductCard key={perfume.id} perfume={perfume} />
             ))}
           </div>
         </>
       ) : (
+
+        /* CATÁLOGO SIN RESULTADOS */
         <div className="catalog-empty">
+
           <span className="empty-icon">✧</span>
 
           <span className="section-eyebrow">
@@ -161,7 +209,7 @@ export default function Catalog() {
             rel="noopener noreferrer"
             className="empty-whatsapp-button"
           >
-            CONTACTAR POR WHATSAPP
+            Contactar por WhatsApp
           </a>
 
           <button
@@ -172,8 +220,9 @@ export default function Catalog() {
               setGenderFilter("todos");
             }}
           >
-            VOLVER AL CATÁLOGO
+            Volver al catálogo
           </button>
+
         </div>
       )}
     </section>

@@ -1,7 +1,6 @@
 
 import Image from "next/image";
-
-const WHATSAPP_NUMBER = "573117065527";
+import { WHATSAPP_NUMBER } from "@/data/business";
 
 const whatsappMessage = encodeURIComponent(
   "Hola, quiero asesoría en escoger mi fragancia."

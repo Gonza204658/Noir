@@ -1,0 +1,2 @@
+export const WHATSAPP_NUMBER = "573117065527";
+export const PHEROMONES_PRICE = 2_000;

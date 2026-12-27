@@ -1,11 +1,15 @@
 
 "use client";
 
+import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
-
-const WHATSAPP_NUMBER = "573117065527";
-const PHEROMONES_PRICE = 2000;
+import { useFavorites } from "@/context/FavoritesContext";
+import { useDrawerAccessibility } from "@/hooks/useDrawerAccessibility";
+import {
+  PHEROMONES_PRICE,
+  WHATSAPP_NUMBER,
+} from "@/data/business";
 
 export default function CartDrawer() {
   const {
@@ -18,50 +22,68 @@ export default function CartDrawer() {
     toggleFeromones,
     removeFromCart,
   } = useCart();
+  const { setIsOpen: setFavoritesOpen } = useFavorites();
+  const drawerRef = useRef<HTMLElement | null>(null);
+  const closeDrawer = useCallback(() => setIsOpen(false), [setIsOpen]);
 
   const formatPrice = (price: number) =>
     `$${price.toLocaleString("es-CO")} COP`;
 
+  useEffect(() => {
+    if (isOpen) setFavoritesOpen(false);
+  }, [isOpen, setFavoritesOpen]);
 
-const checkoutMessage = [
-  "Hola, NOIR PARFUMS. Quiero realizar el siguiente pedido:",
-  "",
-  ...items.flatMap(({ perfume, quantity, withFeromones }) => [
-    `*${perfume.name} - ${perfume.brand}*`,
-    `Presentación: ${perfume.size}`,
-    `*Cantidad: ${quantity}*`,
-    `*Precio: ${formatPrice(perfume.price * quantity)}*`,
-    `Feromonas: ${withFeromones ? "*SÍ*" : "No"}`,
-    ...(withFeromones
-      ? [`Adicional feromonas: ${formatPrice(2000 * quantity)}`]
-      : []),
+  useDrawerAccessibility(isOpen, closeDrawer, drawerRef);
+  const checkoutMessage = [
+    "Hola, NOIR PARFUMS. Quiero realizar el siguiente pedido:",
     "",
-  ]),
-  `*TOTAL DEL PEDIDO: ${formatPrice(totalPrice)}*`,
-  "",
-  "Quedo atento/a para confirmar mi pedido.",
-].join("\n");
-
+    ...items.flatMap(({ perfume, quantity, withFeromones }) => [
+      `*${perfume.name} - ${perfume.brand}*`,
+      `Presentación: ${perfume.size}`,
+      `*Cantidad: ${quantity}*`,
+      `*Precio: ${formatPrice(perfume.price * quantity)}*`,
+      `Feromonas: ${withFeromones ? "*SÍ*" : "No"}`,
+      ...(withFeromones
+        ? [
+            `Adicional feromonas: ${formatPrice(
+              PHEROMONES_PRICE * quantity
+            )}`,
+          ]
+        : []),
+      "",
+    ]),
+    `*TOTAL DEL PEDIDO: ${formatPrice(totalPrice)}*`,
+    "",
+    "Quedo atento/a para confirmar mi pedido.",
+  ].join("\n");
 
   const checkoutUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(checkoutMessage)}`;
 
   return (
     <>
       {isOpen && (
-        <div
+        <button
+          type="button"
           className="cart-overlay"
           onClick={() => setIsOpen(false)}
+          aria-label="Cerrar carrito"
         />
       )}
 
       <aside
+        ref={drawerRef}
         className={`cart-drawer ${isOpen ? "cart-drawer-open" : ""}`}
         aria-hidden={!isOpen}
+        aria-modal="true"
+        aria-labelledby="cart-title"
+        role="dialog"
+        tabIndex={-1}
+        inert={!isOpen}
       >
         <div className="cart-header">
           <div>
             <span className="cart-eyebrow">NOIR PARFUMS</span>
-            <h2>Tu carrito</h2>
+            <h2 id="cart-title">Tu carrito</h2>
             <p>
               {totalItems} {totalItems === 1 ? "unidad seleccionada" : "unidades seleccionadas"}
             </p>
