@@ -484,5 +484,60 @@ export const perfumes: Perfume[] = [
     image: "/imagenes/perfumes/hawas_elixir.webp",
     available: true,
     featured: false
+  },
+  {
+    id: "creed-aventus",
+    name: "Aventus",
+    brand: "Creed",
+    gender: "hombre",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/creed_aventus.webp",
+    available: true,
+    featured: false
+  },
+  {
+    id: "althair",
+    name: "Althaïr",
+    brand: "Parfums de Marly",
+    gender: "hombre",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/althair.webp",
+    available: true,
+    featured: false
+  },
+  {
+    id: "lacoste-red",
+    name: "Lacoste Red",
+    brand: "Lacoste",
+    gender: "hombre",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/lacoste_red.webp",
+    available: true,
+    featured: false
+  },
+  {
+    id: "erba-pura",
+    name: "Erba Pura",
+    brand: "Xerjoff",
+    gender: "unisex",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/erba_pura.webp",
+    available: true,
+    featured: false
+  },
+  {
+    id: "odyssey-mandarin-sky",
+    name: "Odyssey Mandarin Sky",
+    brand: "Armaf",
+    gender: "hombre",
+    size: "30 ml",
+    price: 15000,
+    image: "/imagenes/perfumes/odyssey_mandarin_sky.webp",
+    available: true,
+    featured: false
   }
 ];
