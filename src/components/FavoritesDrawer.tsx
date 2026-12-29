@@ -128,6 +128,7 @@ export default function FavoritesDrawer() {
                       alt={perfume.name}
                       fill
                       sizes="100px"
+                      loading="lazy"
                       className="noir-favorite-photo"
                     />
                   </div>

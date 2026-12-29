@@ -6,6 +6,8 @@ import {
   useContext,
   useState,
   useSyncExternalStore,
+  useMemo,
+  useCallback,
   type ReactNode,
 } from "react";
 
@@ -53,31 +55,35 @@ export function FavoritesProvider({
   );
   const [isOpen, setIsOpen] = useState(false);
 
-  const favorites = favoriteIds
-    .map((id) => perfumes.find((perfume) => perfume.id === id))
-    .filter((perfume): perfume is Perfume => Boolean(perfume));
+  const favorites = useMemo(
+    () =>
+      favoriteIds
+        .map((id) => perfumes.find((perfume) => perfume.id === id))
+        .filter((perfume): perfume is Perfume => Boolean(perfume)),
+    [favoriteIds]
+  );
 
-  const isFavorite = (id: string) => {
-    return favoriteIds.includes(id);
-  };
+  const isFavorite = useCallback(
+    (id: string) => favoriteIds.includes(id),
+    [favoriteIds]
+  );
 
-  const toggleFavorite = (id: string) => {
+  const toggleFavorite = useCallback((id: string) => {
     favoritesStore.update((current) =>
       current.includes(id)
         ? current.filter((favoriteId) => favoriteId !== id)
         : [...current, id]
     );
-  };
+  }, []);
 
-  const removeFavorite = (id: string) => {
+  const removeFavorite = useCallback((id: string) => {
     favoritesStore.update((current) =>
       current.filter((favoriteId) => favoriteId !== id)
     );
-  };
+  }, []);
 
-  return (
-    <FavoritesContext.Provider
-      value={{
+  const contextValue = useMemo(
+    () => ({
         favorites,
         totalFavorites: favorites.length,
         isOpen,
@@ -85,8 +91,18 @@ export function FavoritesProvider({
         toggleFavorite,
         removeFavorite,
         setIsOpen,
-      }}
-    >
+    }),
+    [
+      favorites,
+      isOpen,
+      isFavorite,
+      toggleFavorite,
+      removeFavorite,
+    ]
+  );
+
+  return (
+    <FavoritesContext.Provider value={contextValue}>
       {children}
     </FavoritesContext.Provider>
   );

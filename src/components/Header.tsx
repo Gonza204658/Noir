@@ -63,6 +63,9 @@ export default function Header({
             alt="NOIR PARFUMS"
             width={40}
             height={50}
+            sizes="40px"
+            loading="eager"
+            fetchPriority="high"
             className="noir-brand-symbol"
           />
 

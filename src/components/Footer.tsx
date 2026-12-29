@@ -59,6 +59,8 @@ export default function Footer() {
               alt="Logo NOIR PARFUMS"
               width={40}
               height={50}
+              sizes="40px"
+              loading="lazy"
               style={{
                 width: "40px",
                 height: "auto",

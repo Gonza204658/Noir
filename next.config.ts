@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
 
   // Permitir conexiones de desarrollo desde el celular
-  allowedDevOrigins: ["192.168.1.40"],
+  allowedDevOrigins: ["127.0.0.1", "localhost", "192.168.1.40"],
 
   turbopack: {
     root: process.cwd(),

@@ -100,6 +100,7 @@ export default function Hero() {
             alt="Colección de fragancias NOIR PARFUMS"
             fill
             preload
+            fetchPriority="high"
             sizes="(max-width: 700px) 92vw, (max-width: 1440px) 50vw, 713px"
             className="noir-hero-image"
           />

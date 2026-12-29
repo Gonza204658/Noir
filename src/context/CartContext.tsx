@@ -7,6 +7,7 @@ import {
   useMemo,
   useState,
   useSyncExternalStore,
+  useCallback,
   type ReactNode,
 } from "react";
 import { PHEROMONES_PRICE } from "@/data/business";
@@ -57,9 +58,9 @@ function parseCart(value: unknown): CartItem[] {
     throw new Error("El carrito guardado no contiene una lista.");
   }
 
-  return value.map((item: unknown) => {
+  return value.flatMap((item: unknown) => {
     if (!isRecord(item)) {
-      throw new Error("El carrito contiene un producto inválido.");
+      return [];
     }
 
     const storedPerfume = item.perfume;
@@ -71,16 +72,19 @@ function parseCart(value: unknown): CartItem[] {
       (item.withFeromones !== undefined &&
         typeof item.withFeromones !== "boolean")
     ) {
-      throw new Error("El carrito contiene un producto inválido.");
+      return [];
     }
 
-    return {
-      perfume:
-        perfumes.find((perfume) => perfume.id === storedPerfume.id) ??
-        storedPerfume,
+    const currentPerfume = perfumes.find(
+      (perfume) => perfume.id === storedPerfume.id
+    );
+    if (!currentPerfume) return [];
+
+    return [{
+      perfume: currentPerfume,
       quantity: item.quantity,
       withFeromones: item.withFeromones ?? false,
-    };
+    }];
   });
 }
 
@@ -101,7 +105,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
   const [isOpen, setIsOpen] = useState(false);
 
-  const addToCart = (perfume: Perfume, quantity: number) => {
+  const addToCart = useCallback((perfume: Perfume, quantity: number) => {
     if (!perfume.available || quantity < 1) return;
 
     cartStore.update((currentItems) => {
@@ -122,11 +126,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
         { perfume, quantity, withFeromones: false },
       ];
     });
-  };
+  }, []);
 
-  const updateQuantity = (id: string, quantity: number) => {
+  const updateQuantity = useCallback((id: string, quantity: number) => {
     if (quantity < 1) {
-      removeFromCart(id);
+      cartStore.update((currentItems) =>
+        currentItems.filter((item) => item.perfume.id !== id)
+      );
       return;
     }
 
@@ -135,9 +141,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
         item.perfume.id === id ? { ...item, quantity } : item
       )
     );
-  };
+  }, []);
 
-  const toggleFeromones = (id: string, selected: boolean) => {
+  const toggleFeromones = useCallback((id: string, selected: boolean) => {
     cartStore.update((currentItems) =>
       currentItems.map((item) =>
         item.perfume.id === id
@@ -145,13 +151,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
           : item
       )
     );
-  };
+  }, []);
 
-  const removeFromCart = (id: string) => {
+  const removeFromCart = useCallback((id: string) => {
     cartStore.update((currentItems) =>
       currentItems.filter((item) => item.perfume.id !== id)
     );
-  };
+  }, []);
 
   const totalItems = useMemo(
     () => items.reduce((total, item) => total + item.quantity, 0),
@@ -171,9 +177,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [items]
   );
 
-  return (
-    <CartContext.Provider
-      value={{
+  const contextValue = useMemo(
+    () => ({
         items,
         totalItems,
         totalPrice,
@@ -183,8 +188,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
         toggleFeromones,
         removeFromCart,
         setIsOpen,
-      }}
-    >
+    }),
+    [
+      items,
+      totalItems,
+      totalPrice,
+      isOpen,
+      addToCart,
+      updateQuantity,
+      toggleFeromones,
+      removeFromCart,
+    ]
+  );
+
+  return (
+    <CartContext.Provider value={contextValue}>
       {children}
     </CartContext.Provider>
   );

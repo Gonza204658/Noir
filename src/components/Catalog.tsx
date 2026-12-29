@@ -177,8 +177,13 @@ export default function Catalog({
 
           {/* TARJETAS DE PERFUMES */}
           <div className="catalog-grid">
-            {availablePerfumes.map((perfume) => (
-              <ProductCard key={perfume.id} perfume={perfume} />
+            {availablePerfumes.map((perfume, index) => (
+              <ProductCard
+                key={perfume.id}
+                perfume={perfume}
+                initiallyVisible={index < 8}
+                firstInResults={index === 0}
+              />
             ))}
           </div>
         </>

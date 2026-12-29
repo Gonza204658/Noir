@@ -131,7 +131,6 @@ async function getCatalog() {
     missing: missing.sort(),
     unreferenced: unreferenced.sort(),
     invalidReferences,
-    hasLegacyEclaireReference: source.includes("eclaire.webp"),
   };
 }
 
@@ -608,9 +607,6 @@ async function main() {
   );
   if (catalog.invalidReferences.length > 0) {
     throw new Error(`Rutas de imagen inesperadas: ${catalog.invalidReferences.join(", ")}`);
-  }
-  if (catalog.hasLegacyEclaireReference) {
-    throw new Error("Se encontró una referencia antigua a eclaire.webp.");
   }
   if (options.replace && catalog.missing.length > 0) {
     throw new Error(

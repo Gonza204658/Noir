@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useState } from "react";
 import Image from "next/image";
 import type { Perfume } from "@/data/perfumes";
 import { useCart } from "@/context/CartContext";
@@ -8,43 +8,17 @@ import FavoriteButton from "./FavoriteButton";
 
 interface ProductCardProps {
   perfume: Perfume;
+  initiallyVisible?: boolean;
+  firstInResults?: boolean;
 }
 
-export default function ProductCard({
+function ProductCard({
   perfume,
+  initiallyVisible = false,
+  firstInResults = false,
 }: ProductCardProps) {
   const [quantity, setQuantity] = useState(1);
-  const [isImageVisible, setIsImageVisible] = useState(false);
-  const imageContainerRef = useRef<HTMLDivElement>(null);
   const { addToCart } = useCart();
-
-  useEffect(() => {
-    const imageContainer = imageContainerRef.current;
-    if (!imageContainer) return;
-
-    if (typeof IntersectionObserver === "undefined") {
-      const bounds = imageContainer.getBoundingClientRect();
-      if (
-        bounds.top < window.innerHeight &&
-        bounds.bottom > 0 &&
-        bounds.left < window.innerWidth &&
-        bounds.right > 0
-      ) {
-        setIsImageVisible(true);
-      }
-      return;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsImageVisible(true);
-        observer.disconnect();
-      }
-    });
-
-    observer.observe(imageContainer);
-    return () => observer.disconnect();
-  }, []);
 
   const handleAddToCart = () => {
     addToCart(perfume, quantity);
@@ -62,15 +36,16 @@ export default function ProductCard({
     <article className="noir-product-card">
 
       {/* IMAGEN DEL PERFUME */}
-      <div className="noir-product-image" ref={imageContainerRef}>
+      <div className="noir-product-image">
 
         <Image
           src={perfume.image}
           alt={`${perfume.name} - ${perfume.brand}`}
           fill
-          sizes="(max-width: 700px) calc(46vw - 6px), (max-width: 1100px) calc(30.67vw - 14px), (max-width: 1440px) calc(22.5vw - 18px), 306px"
+          sizes="(max-width: 700px) calc(50vw - 18px), (max-width: 1100px) calc(33.33vw - 24px), (max-width: 1440px) calc(25vw - 30px), 306px"
           className="noir-product-photo"
-          loading={isImageVisible ? "eager" : "lazy"}
+          loading={initiallyVisible ? "eager" : "lazy"}
+          fetchPriority={firstInResults ? "high" : "auto"}
         />
 
         <FavoriteButton perfumeId={perfume.id} />
@@ -166,3 +141,5 @@ export default function ProductCard({
     </article>
   );
 }
+
+export default memo(ProductCard);

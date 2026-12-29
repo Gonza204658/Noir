@@ -122,6 +122,7 @@ export default function CartDrawer() {
                     alt={perfume.name}
                     fill
                     sizes="90px"
+                    loading="lazy"
                   />
                 </div>
 
