@@ -1,4 +1,37 @@
 
+import type { AromaticProfile } from "./aromaticProfiles";
+import { olfactoryDetails } from "./olfactoryDetails";
+
+export type PerfumeIntensity = "suave" | "moderado" | "intenso";
+export type PerfumeMoment = "dia" | "noche" | "ambos";
+export type PerfumeOccasion =
+  | "uso-diario"
+  | "trabajo"
+  | "universidad"
+  | "citas"
+  | "fiestas"
+  | "eventos-especiales"
+  | "deporte";
+export type PerfumeClimate = "calido" | "frio" | "templado" | "versatil";
+
+export interface PerfumeNotes {
+  top: string[];
+  heart: string[];
+  base: string[];
+}
+
+export interface PerfumeOlfactoryDetails {
+  shortDescription: string;
+  description: string;
+  aromaticProfiles: AromaticProfile[];
+  intensity?: PerfumeIntensity;
+  moment: PerfumeMoment;
+  occasions: PerfumeOccasion[];
+  climate: PerfumeClimate;
+  notes: PerfumeNotes;
+  sources: string[];
+}
+
 export interface Perfume {
   id: string;
   name: string;
@@ -9,9 +42,10 @@ export interface Perfume {
   image: string;
   available: boolean;
   featured: boolean;
+  olfactoryDetails?: PerfumeOlfactoryDetails;
 }
 
-export const perfumes: Perfume[] = [
+const perfumeCatalog: Perfume[] = [
   {
     id: "nitro-red",
     name: "Nitro Red",
@@ -21,7 +55,23 @@ export const perfumes: Perfume[] = [
     price: 15000,
     image: "/imagenes/perfumes/nitro_red.webp",
     available: true,
-    featured: true
+    featured: true,
+    olfactoryDetails: {
+      shortDescription:
+        "Aroma frutal y refrescante con un toque dulce y moderno.",
+      description:
+        "Una fragancia con carácter moderno que combina una apertura fresca y frutal con un fondo dulce y envolvente.",
+      aromaticProfiles: ["frutal", "dulce", "fresco"],
+      moment: "ambos",
+      occasions: ["uso-diario", "citas", "fiestas"],
+      climate: "versatil",
+      notes: {
+        top: [],
+        heart: [],
+        base: [],
+      },
+      sources: [],
+    }
   },
   {
     id: "liquid-brun",
@@ -541,3 +591,9 @@ export const perfumes: Perfume[] = [
     featured: false
   }
 ];
+
+export const perfumes: Perfume[] = perfumeCatalog.map((perfume) => ({
+  ...perfume,
+  olfactoryDetails:
+    olfactoryDetails[perfume.id as keyof typeof olfactoryDetails],
+}));

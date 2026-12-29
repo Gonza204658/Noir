@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { perfumes } from "@/data/perfumes";
 import { WHATSAPP_NUMBER } from "@/data/business";
 import ProductCard from "./ProductCard";
+import { aromaticProfiles } from "@/data/aromaticProfiles";
 
 type GenderFilter = "todos" | "hombre" | "mujer" | "unisex";
 
@@ -37,7 +38,11 @@ export default function Catalog({
         perfume.gender === genderFilter;
 
       const searchableText = normalizeText(
-        `${perfume.name} ${perfume.brand} ${perfume.id}`
+        `${perfume.name} ${perfume.brand} ${perfume.id} ${
+          perfume.olfactoryDetails?.aromaticProfiles
+            .map((profile) => aromaticProfiles[profile].name)
+            .join(" ") ?? ""
+        }`
       );
 
       const matchesSearch =
